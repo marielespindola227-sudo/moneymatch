@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos y Planes | MoneyMatch</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0F9D7A',
+                            greenLight: '#14C39A',
+                            black: '#1E1E1E',
+                            cream: '#F7F4EE',
+                            gold: '#D4AF37'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F7F4EE; color: #1E1E1E; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(15, 157, 122, 0.1);
+        }
+        .badge {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3D261 100%);
+            color: #1E1E1E;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navbar Minimalista -->
+    <nav class="w-full glass-card border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                    <div class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-brand-cream font-heading font-bold">M</div>
+                    <span class="font-heading font-bold text-xl text-brand-black">Money<span class="text-brand-green">Match</span></span>
+                </div>
+                <a href="index.html" class="text-gray-500 hover:text-brand-green font-medium">← Volver al inicio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Cursos -->
+    <section class="py-16 text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold mb-4 text-brand-black">Invierte en tu Relación</h1>
+            <p class="text-lg text-gray-600">Elige el plan que mejor se adapte a la etapa actual de ustedes como pareja. Acceso de por vida.</p>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Producto 1 -->
+                <div class="product-card bg-white rounded-3xl p-8 border border-gray-100 flex flex-col relative">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-3xl">🌱</div>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Fundamentos</h3>
+                    <p class="text-gray-500 mb-6 flex-grow">Perfecto para parejas que recién se mudan juntas o quieren empezar a organizar sus finanzas.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-black">$49</span><span class="text-gray-500"> / único pago</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Plantilla de Presupuesto Excel</li>
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 5 Clases en video</li>
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Guía para hablar de dinero</li>
+                    </ul>
+                    <a href="checkout.html?plan=fundamentos&price=49" class="w-full block text-center bg-gray-100 text-brand-black font-bold py-4 rounded-xl hover:bg-gray-200 transition-colors">Comprar Fundamentos</a>
+                </div>
+
+                <!-- Producto 2 (Destacado) -->
+                <div class="product-card bg-brand-black text-white rounded-3xl p-8 border border-gray-800 flex flex-col relative transform md:-translate-y-4 shadow-2xl">
+                    <div class="absolute top-0 right-8 transform -translate-y-1/2 badge px-4 py-1 rounded-full font-bold text-sm shadow-lg">
+                        MÁS VENDIDO
+                    </div>
+                    <div class="w-16 h-16 bg-brand-green/20 rounded-2xl flex items-center justify-center mb-6 text-3xl">🚀</div>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Masterclass Parejas</h3>
+                    <p class="text-gray-400 mb-6 flex-grow">El programa completo. Pasa del desorden a invertir y multiplicar su dinero en equipo.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-gold">$129</span><span class="text-gray-400"> / único pago</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-gray-300"><svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Todo en Fundamentos</li>
+                        <li class="flex items-center gap-2 text-gray-300"><svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 20 Clases Avanzadas</li>
+                        <li class="flex items-center gap-2 text-gray-300"><svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> App de seguimiento de gastos</li>
+                        <li class="flex items-center gap-2 text-gray-300"><svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Comunidad VIP</li>
+                    </ul>
+                    <a href="checkout.html?plan=masterclass&price=129" class="w-full block text-center bg-brand-green text-white font-bold py-4 rounded-xl hover:bg-brand-greenLight transition-colors">Obtener Masterclass</a>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card bg-white rounded-3xl p-8 border border-gray-100 flex flex-col relative">
+                    <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 text-3xl">💎</div>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Mentoría 1 a 1</h3>
+                    <p class="text-gray-500 mb-6 flex-grow">Sesiones privadas con un experto financiero para resolver los retos específicos de su relación.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-brand-black">$350</span><span class="text-gray-500"> / mes</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Todo en Masterclass</li>
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 2 Sesiones privadas mensuales</li>
+                        <li class="flex items-center gap-2 text-gray-600"><svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Soporte por WhatsApp</li>
+                    </ul>
+                    <a href="checkout.html?plan=mentoria&price=350" class="w-full block text-center border-2 border-brand-green text-brand-green font-bold py-4 rounded-xl hover:bg-brand-green hover:text-white transition-colors">Agendar Mentoría</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completar Compra | MoneyMatch</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0F9D7A',
+                            greenLight: '#14C39A',
+                            black: '#1E1E1E',
+                            cream: '#F7F4EE',
+                            gold: '#D4AF37'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F7F4EE; color: #1E1E1E; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+            margin-top: 4px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .input-field:focus {
+            border-color: #0F9D7A;
+            box-shadow: 0 0 0 3px rgba(15, 157, 122, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar Minimalista -->
+    <nav class="w-full glass-card border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                    <div class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-brand-cream font-heading font-bold">M</div>
+                    <span class="font-heading font-bold text-xl text-brand-black">Money<span class="text-brand-green">Match</span></span>
+                </div>
+                <a href="products.html" class="text-gray-500 hover:text-brand-green font-medium">← Volver a Cursos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Content -->
+    <div class="flex-grow py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div class="max-w-4xl w-full grid md:grid-cols-2 gap-8">
+            
+            <!-- Formulario de Pago -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+                <h2 class="font-heading text-2xl font-bold mb-6 text-brand-black">Detalles de Facturación</h2>
+                
+                <form id="checkoutForm" onsubmit="event.preventDefault(); simulatePurchase();">
+                    <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                    <input type="text" required class="input-field" placeholder="Ej. Juan Pérez">
+                    
+                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <input type="email" required class="input-field" placeholder="juan@ejemplo.com">
+                    
+                    <h3 class="font-heading text-xl font-bold mt-6 mb-4 text-brand-black">Método de Pago</h3>
+                    <div class="p-4 border border-brand-green rounded-xl bg-green-50 mb-6">
+                        <label class="flex items-center gap-3">
+                            <input type="radio" checked class="text-brand-green focus:ring-brand-green">
+                            <span class="font-medium">Tarjeta de Crédito / Débito</span>
+                        </label>
+                    </div>
+
+                    <label class="block text-sm font-medium text-gray-700">Número de Tarjeta</label>
+                    <input type="text" required class="input-field" placeholder="0000 0000 0000 0000">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Vencimiento</label>
+                            <input type="text" required class="input-field" placeholder="MM/AA">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">CVC</label>
+                            <input type="text" required class="input-field" placeholder="123">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 bg-brand-green text-white font-bold py-4 rounded-xl hover:bg-brand-greenLight transition-colors shadow-lg">
+                        Completar Compra Segura
+                    </button>
+                </form>
+
+                <!-- Mensaje de éxito oculto -->
+                <div id="successMessage" class="hidden mt-6 p-6 bg-green-100 border border-green-300 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto mb-4 text-3xl">✓</div>
+                    <h3 class="font-heading text-xl font-bold text-green-800 mb-2">¡Compra Exitosa!</h3>
+                    <p class="text-green-700">Te hemos enviado un correo con tus accesos.</p>
+                    <a href="index.html" class="inline-block mt-4 text-green-800 font-bold underline">Volver al inicio</a>
+                </div>
+            </div>
+
+            <!-- Resumen de Pedido -->
+            <div class="bg-brand-cream p-8 rounded-3xl border border-gray-200 h-fit">
+                <h2 class="font-heading text-2xl font-bold mb-6 text-brand-black">Resumen del Pedido</h2>
+                
+                <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-300">
+                    <div>
+                        <h4 class="font-bold text-lg" id="planName">Plan Seleccionado</h4>
+                        <p class="text-gray-500 text-sm">Acceso de por vida</p>
+                    </div>
+                    <div class="text-xl font-bold" id="planPrice">$0.00</div>
+                </div>
+
+                <div class="flex justify-between items-center mb-6 text-gray-600">
+                    <span>Impuestos</span>
+                    <span>Incluidos</span>
+                </div>
+
+                <div class="flex justify-between items-center text-2xl font-bold text-brand-black">
+                    <span>Total a pagar</span>
+                    <span id="totalPrice">$0.00</span>
+                </div>
+
+                <div class="mt-8 flex items-center justify-center gap-2 text-gray-500 text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>Pago 100% encriptado y seguro</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Lógica simple para simular la compra y leer el plan de la URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const plan = urlParams.get('plan') || 'Cursos';
+            const price = urlParams.get('price') || '0.00';
+
+            // Capitalizar plan
+            const planCapitalized = plan.charAt(0).toUpperCase() + plan.slice(1);
+            
+            document.getElementById('planName').innerText = planCapitalized;
+            document.getElementById('planPrice').innerText = `$${price}`;
+            document.getElementById('totalPrice').innerText = `$${price}`;
+        });
+
+        function simulatePurchase() {
+            const btn = document.querySelector('button[type="submit"]');
+            btn.innerText = 'Procesando...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            setTimeout(() => {
+                document.getElementById('checkoutForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
